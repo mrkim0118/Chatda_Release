@@ -106,32 +106,6 @@ Uninstalling removes this folder.
 - Only file and folder names are searched, not file contents.
 - The global hotkey is not available when another program already uses `Ctrl+Alt+F`.
 
-## Build from Source
-
-Requires Visual Studio 2022 with the C++ desktop workload (v143 toolset, C++20) and a Windows 10/11 SDK.
-
-### Build
-
-Open Chatda.sln in Visual Studio and build `Release|x64`, or run:
-
-```powershell
-msbuild Chatda.sln /p:Configuration=Release /p:Platform=x64
-```
-
-The output is `Chatda\build\Release\Chatda.exe`.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-The script builds the app with the VC++ runtime linked statically and creates an installer (`Chatda-Setup-<version>.exe`) in `artifacts\installer`. The installer lets the user choose the install folder (default `C:\Program Files\Chatda`). It requires [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`).
-
-### Versioning
-
-`Chatda/version.txt` is the single source of the version number used by the build and the installer script.
-
 ## Project Layout
 
 | Path | Contents |

@@ -106,32 +106,6 @@ Chatda는 로컬 드라이브의 모든 파일·폴더 이름을 색인해 두�
 - 파일 내용은 검색하지 않고 파일·폴더 이름만 검색합니다.
 - 다른 프로그램이 이미 `Ctrl+Alt+F`를 쓰고 있으면 전역 단축키를 쓸 수 없습니다.
 
-## 소스에서 빌드
-
-Visual Studio 2022 (C++ 데스크톱 개발 워크로드, v143 도구 집합, C++20)와 Windows 10/11 SDK가 필요합니다.
-
-### 빌드
-
-Visual Studio에서 Chatda.sln을 열고 `Release|x64`로 빌드하거나, 다음 명령을 실행합니다.
-
-```powershell
-msbuild Chatda.sln /p:Configuration=Release /p:Platform=x64
-```
-
-결과물은 `Chatda\build\Release\Chatda.exe`에 생성됩니다.
-
-### 배포
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-이 스크립트는 VC++ 런타임을 exe에 포함해 앱을 빌드하고, `artifacts\installer`에 설치 파일(`Chatda-Setup-<버전>.exe`)을 만듭니다. 설치할 때 설치 폴더를 직접 고를 수 있습니다(기본값 `C:\Program Files\Chatda`). [Inno Setup 6](https://jrsoftware.org/isinfo.php)이 필요합니다(`winget install JRSoftware.InnoSetup`).
-
-### 버전 관리
-
-버전 번호는 `Chatda/version.txt` 한 곳에서만 관리하며, 빌드와 배포 스크립트가 이 값을 사용합니다.
-
 ## 프로젝트 구조
 
 | 경로 | 내용 |
